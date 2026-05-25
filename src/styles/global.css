@@ -1,0 +1,578 @@
+:root {
+  color: #1c2430;
+  background: #f5f1e8;
+  font-family:
+    Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --page-bg: #eef7ff;
+  --panel-bg: rgba(255, 255, 255, 0.86);
+  --panel-border: rgba(28, 36, 48, 0.12);
+  --text: #1c2430;
+  --muted: #657184;
+  --accent: #3b82f6;
+  --accent-dark: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --danger: #c4513b;
+  --shadow: 0 24px 70px rgba(38, 42, 50, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(147, 197, 253, 0.46), transparent 28rem),
+    radial-gradient(circle at bottom right, rgba(186, 230, 253, 0.44), transparent 26rem),
+    linear-gradient(135deg, var(--page-bg), #f8fbff 52%, #e9f3ff);
+  transition:
+    background 220ms ease,
+    color 220ms ease;
+}
+
+.slacking-theme {
+  --page-bg: #121620;
+  --panel-bg: rgba(26, 32, 45, 0.9);
+  --panel-border: rgba(155, 189, 204, 0.2);
+  --text: #edf4f1;
+  --muted: #a9b7c0;
+  --accent: #60a5fa;
+  --accent-dark: #3b82f6;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --danger: #ff866e;
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+  background:
+    radial-gradient(circle at top right, rgba(72, 112, 140, 0.34), transparent 27rem),
+    linear-gradient(135deg, #111722, #182333 58%, #0e1119);
+}
+
+.page-shell {
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 44px;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(2.4rem, 6vw, 4.9rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.hero p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.slacking-theme .eyebrow {
+  color: var(--accent);
+}
+
+.status-pill,
+.notice-banner {
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.status-pill {
+  padding: 10px 16px;
+  color: var(--accent-dark);
+  font-weight: 800;
+}
+
+.notice-banner {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  color: var(--danger);
+  font-weight: 900;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.82fr) minmax(0, 1.18fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.todo-column,
+.salary-column {
+  display: grid;
+  gap: 18px;
+}
+
+.todo-column {
+  position: sticky;
+  top: 18px;
+}
+
+.panel,
+.fish-bubble {
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.panel {
+  padding: 22px;
+}
+
+.section-heading h2 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.todo-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(239, 248, 255, 0.92));
+  border-color: rgba(59, 130, 246, 0.18);
+}
+
+.todo-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.todo-composer input {
+  background: #ffffff;
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.todo-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.todo-stats span {
+  border: 1px solid rgba(59, 130, 246, 0.16);
+  border-radius: 8px;
+  background: rgba(219, 234, 254, 0.72);
+  color: #1d4ed8;
+  padding: 10px 12px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  border: 1px solid rgba(59, 130, 246, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.08);
+  padding: 10px 10px 10px 12px;
+}
+
+.todo-item label {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+  accent-color: var(--accent);
+}
+
+.todo-item span {
+  overflow-wrap: anywhere;
+  font-weight: 800;
+}
+
+.todo-item.completed span {
+  color: #8a96a8;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.todo-item button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 0 10px;
+  font-weight: 900;
+}
+
+.todo-item button:hover {
+  background: #dbeafe;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.input-with-suffix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 4px 10px;
+}
+
+.slacking-theme .input-with-suffix {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.74);
+  color: var(--text);
+  padding: 0 12px;
+  outline: none;
+}
+
+.input-with-suffix input {
+  min-height: 38px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.input-with-suffix b {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.slacking-theme input,
+.slacking-theme select {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.primary-button,
+.ghost-button,
+.fish-button,
+.danger-button,
+.duration-chip {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0 16px;
+  font-weight: 900;
+}
+
+.primary-button,
+.fish-button {
+  background: var(--accent);
+  color: white;
+}
+
+.primary-button:hover,
+.fish-button:hover {
+  background: var(--accent-dark);
+}
+
+.ghost-button,
+.duration-chip {
+  border-color: var(--panel-border);
+  background: rgba(255, 255, 255, 0.48);
+  color: var(--text);
+}
+
+.slacking-theme .ghost-button,
+.slacking-theme .duration-chip {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.danger-button {
+  width: 100%;
+  background: var(--danger);
+  color: white;
+}
+
+.display-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.currency-field {
+  width: min(240px, 100%);
+}
+
+.earned-card {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 24px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.52));
+}
+
+.slacking-theme .earned-card {
+  background: linear-gradient(135deg, rgba(99, 210, 189, 0.18), rgba(255, 255, 255, 0.06));
+}
+
+.earned-card span,
+.rate-card span,
+.countdown span,
+.slacking-earned span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.earned-card strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(2.2rem, 7vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.earned-card.gold-display strong {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.earned-card small {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.rate-card {
+  display: grid;
+  gap: 8px;
+  min-height: 108px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.rate-card strong {
+  overflow-wrap: anywhere;
+  font-size: 1.45rem;
+}
+
+.fish-scene {
+  min-height: 278px;
+}
+
+.fish-bubble {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.fish-bubble.stealth {
+  border-color: rgba(99, 210, 189, 0.32);
+}
+
+.fish-bubble p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.moyu-image {
+  display: block;
+  width: min(100%, 340px);
+  border-radius: 8px;
+  filter: drop-shadow(0 18px 22px rgba(39, 83, 81, 0.18));
+}
+
+.slacking-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.fish-button {
+  width: 100%;
+}
+
+.duration-picker,
+.slacking-live {
+  display: grid;
+  gap: 14px;
+}
+
+.duration-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.duration-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+.custom-duration {
+  max-width: 240px;
+}
+
+.countdown,
+.slacking-earned,
+.last-slacking-earned {
+  display: grid;
+  gap: 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.countdown strong {
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  line-height: 1;
+}
+
+.slacking-earned strong,
+.last-slacking-earned strong {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  line-height: 1;
+}
+
+.last-slacking-earned strong {
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+}
+
+@keyframes floatFish {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .page-shell {
+    width: min(100% - 22px, 680px);
+    padding-top: 24px;
+  }
+
+  .hero,
+  .display-header {
+    display: grid;
+  }
+
+  .status-pill {
+    width: fit-content;
+  }
+
+  .workspace-grid,
+  .input-grid,
+  .rate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-column {
+    position: static;
+  }
+
+  .todo-composer {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
